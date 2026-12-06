@@ -1,0 +1,15 @@
+{
+  "name": "cyber-squad-cst-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio of MD Imran Hossain - Cyber Squad CST",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "public": "bash start.sh"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

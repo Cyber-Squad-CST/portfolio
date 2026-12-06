@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact · Cyber Squad CST</title>
+  <meta name="description" content="Get in touch with MD Imran Hossain, Cyber Squad CST." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/theme.js"></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="contact">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><span class="logo-mark">&lt;/&gt;</span><span>Cyber Squad <b>CST</b></span></a>
+      <nav class="nav-actions" aria-label="Main">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☀️</button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <h1>Get in <span class="gradient-text">Touch</span></h1>
+        <p>Have a project in mind or just want to say hi? Send me a message.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-grid">
+        <div class="card reveal"><ul class="contact-info" id="contactInfo"></ul></div>
+        <form id="contactForm" class="card reveal" novalidate>
+          <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" maxlength="100" placeholder="Your name" autocomplete="name" /><span class="error"></span></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" maxlength="150" placeholder="you@example.com" autocomplete="email" /><span class="error"></span></div>
+          <div class="field"><label for="message">Message</label><textarea id="message" name="message" maxlength="3000" placeholder="How can I help you?"></textarea><span class="error"></span></div>
+          <button type="submit" class="btn btn-primary">Send Message ✈️</button>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> MD Imran Hossain · Cyber Squad CST. All rights reserved.</p>
+      <div class="socials" id="footerSocials"></div>
+    </div>
+  </footer>
+</body>
+</html>

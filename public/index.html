@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cyber Squad CST</title>
+  <meta name="description" content="Portfolio of MD Imran Hossain (মোহাম্মদ ইমরান হোসেন), Cyber Squad CST." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/theme.js"></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="home">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><span class="logo-mark">&lt;/&gt;</span><span>Cyber Squad <b>CST</b></span></a>
+      <nav class="nav-actions" aria-label="Main">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☀️</button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill"><i></i> Cyber Squad CST</span>
+          <h1>Hi, I'm <span class="gradient-text">MD Imran Hossain</span></h1>
+          <p class="bn-name">মোহাম্মদ ইমরান হোসেন</p>
+          <p class="role">&gt; <span class="typing" id="typing"></span></p>
+          <p class="lead" id="heroLead"></p>
+          <div class="hero-cta">
+            <a href="projects.html" class="btn btn-primary">View My Work →</a>
+            <a href="contact.html" class="btn btn-outline">Contact Me</a>
+          </div>
+        </div>
+        <div class="avatar-wrap"><div class="avatar-ring"></div><div class="avatar" id="heroAvatar">MI</div></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-bottom:30px">
+      <div class="container">
+        <div class="stats">
+          <div class="card stat reveal"><strong id="statProjects" data-count="0">0</strong><span>Projects</span></div>
+          <div class="card stat reveal"><strong id="statCats" data-count="0">0</strong><span>Categories</span></div>
+          <div class="card stat reveal"><strong id="statSkills" data-count="0">0</strong><span>Technologies</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title reveal">Latest <span class="gradient-text">work</span></h2>
+        <p class="section-sub reveal">A few of my most recent projects.</p>
+        <div class="grid grid-3" id="featured"></div>
+        <p style="margin-top:36px;text-align:center"><a href="projects.html" class="btn btn-outline">See all projects →</a></p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <h2 class="section-title reveal">Tech <span class="gradient-text">stack</span></h2>
+        <p class="section-sub reveal">Tools and technologies I work with.</p>
+        <div class="chips reveal" id="skillChips"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="card cta reveal">
+          <h2>Have a project in mind?</h2>
+          <p>Let's build something great together. Send a message and I'll get back to you.</p>
+          <a href="contact.html" class="btn btn-primary">Get in touch →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> MD Imran Hossain · Cyber Squad CST. All rights reserved.</p>
+      <div class="socials" id="footerSocials"></div>
+    </div>
+  </footer>
+</body>
+</html>

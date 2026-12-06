@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About | Cyber Squad CST</title>
+  <meta name="description" content="About MD Imran Hossain and Cyber Squad CST." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/theme.js"></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="about">
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><span class="logo-mark">&lt;/&gt;</span><span>Cyber Squad <b>CST</b></span></a>
+      <nav class="nav-actions" aria-label="Main">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☀️</button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <h1>About <span class="gradient-text">Me</span></h1>
+        <p>Who I am, what I do, and the team behind the work.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container about-grid">
+        <aside class="card profile-card reveal">
+          <div class="avatar" id="aboutAvatar">MI</div>
+          <h3>MD Imran Hossain</h3>
+          <p class="bn">মোহাম্মদ ইমরান হোসেন</p>
+          <span class="org">@ Cyber Squad CST</span>
+          <ul class="facts" id="facts"></ul>
+        </aside>
+        <div class="stack">
+          <div class="reveal">
+            <h2 class="section-title">Hello, I'm <span class="gradient-text">Imran</span></h2>
+            <p class="prose" id="aboutBio"></p>
+          </div>
+          <div class="card reveal">
+            <h3>Cyber Squad CST</h3>
+            <p class="prose" id="aboutCompany" style="margin:8px 0 0"></p>
+          </div>
+          <div class="reveal">
+            <h3 style="margin-bottom:14px">Skills &amp; technologies</h3>
+            <div class="chips" id="aboutSkills"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="card cta reveal">
+          <h2>Have a project in mind?</h2>
+          <p>Let's build something great together. Send a message and I'll get back to you.</p>
+          <a href="contact.html" class="btn btn-primary">Get in touch →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> MD Imran Hossain · Cyber Squad CST. All rights reserved.</p>
+      <div class="socials" id="footerSocials"></div>
+    </div>
+  </footer>
+</body>
+</html>

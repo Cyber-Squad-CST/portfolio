@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin | Cyber Squad CST</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <script src="js/theme.js"></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body class="admin">
+
+  <!-- Login -->
+  <section id="login" class="login-wrap" hidden>
+    <form id="loginForm" class="card login-card" autocomplete="off">
+      <div class="logo" style="justify-content:center;margin-bottom:6px"><span class="logo-mark">&lt;/&gt;</span><span>Cyber Squad <b>CST</b></span></div>
+      <p class="muted" style="text-align:center;margin-bottom:22px">Admin login</p>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required />
+      </div>
+      <p class="form-status bad" id="loginError" role="alert"></p>
+      <button class="btn btn-primary" type="submit" style="width:100%">Log in</button>
+    </form>
+  </section>
+
+  <!-- Dashboard -->
+  <div id="app" hidden>
+    <header class="admin-top">
+      <div class="container admin-top-inner">
+        <a href="/index.html" class="logo"><span class="logo-mark">&lt;/&gt;</span><span>Admin</span></a>
+        <nav class="tabs" id="tabs" aria-label="Admin sections">
+          <button class="tab-btn active" data-tab="projects">Projects</button>
+          <button class="tab-btn" data-tab="profile">Profile</button>
+          <button class="tab-btn" data-tab="messages">Messages <span class="count" id="msgCount" hidden></span></button>
+          <button class="tab-btn" data-tab="backup">Backup</button>
+          <button class="tab-btn" data-tab="password">Password</button>
+        </nav>
+        <div class="admin-actions">
+          <a class="btn btn-outline sm" href="/index.html" target="_blank" rel="noopener">View site ↗</a>
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☀️</button>
+          <button class="btn btn-outline sm" id="logoutBtn">Log out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container admin-main">
+
+      <!-- Projects -->
+      <section id="tab-projects" class="tab">
+        <div class="tab-head">
+          <div><h1>Projects</h1><p class="muted">Add, edit or remove the work shown on your site.</p></div>
+          <button class="btn btn-primary" id="addProject">＋ Add project</button>
+        </div>
+        <div id="projectList" class="plist"></div>
+      </section>
+
+      <!-- Profile -->
+      <section id="tab-profile" class="tab" hidden>
+        <div class="tab-head"><div><h1>Profile &amp; site info</h1><p class="muted">Text, photo, skills and contact details shown on the site.</p></div></div>
+        <form id="profileForm" class="card form-card">
+          <div class="field">
+            <label>Profile photo</label>
+            <div class="img-pick">
+              <div class="img-preview round" id="avatarPreview">MI</div>
+              <div>
+                <input type="file" id="avatarFile" accept="image/*" />
+                <label class="check"><input type="checkbox" id="avatarRemove" /> Remove photo</label>
+              </div>
+            </div>
+          </div>
+          <div class="field"><label for="pRoles">Typing roles <small>(comma separated)</small></label><input id="pRoles" maxlength="300" placeholder="Web Developer, Security Enthusiast" /></div>
+          <div class="field"><label for="pTagline">Short intro (home page)</label><textarea id="pTagline" maxlength="300" rows="2"></textarea></div>
+          <div class="field"><label for="pBio">About me</label><textarea id="pBio" maxlength="2000" rows="5"></textarea></div>
+          <div class="field"><label for="pCompany">About Cyber Squad CST</label><textarea id="pCompany" maxlength="1500" rows="4"></textarea></div>
+          <div class="field"><label for="pSkills">Skills <small>(comma separated)</small></label><input id="pSkills" maxlength="600" placeholder="HTML, CSS, JavaScript" /></div>
+          <div class="two">
+            <div class="field"><label for="pEmail">Email</label><input id="pEmail" type="email" maxlength="120" /></div>
+            <div class="field"><label for="pPhone">Phone</label><input id="pPhone" maxlength="40" /></div>
+          </div>
+          <div class="field"><label for="pLocation">Location</label><input id="pLocation" maxlength="100" /></div>
+          <div class="two">
+            <div class="field"><label for="pGithub">GitHub URL</label><input id="pGithub" type="url" placeholder="https://github.com/…" /></div>
+            <div class="field"><label for="pLinkedin">LinkedIn URL</label><input id="pLinkedin" type="url" placeholder="https://linkedin.com/in/…" /></div>
+          </div>
+          <div class="field"><label for="pFacebook">Facebook URL</label><input id="pFacebook" type="url" placeholder="https://facebook.com/…" /></div>
+          <button class="btn btn-primary" type="submit">Save changes</button>
+        </form>
+      </section>
+
+      <!-- Messages -->
+      <section id="tab-messages" class="tab" hidden>
+        <div class="tab-head"><div><h1>Messages</h1><p class="muted">Messages sent from your contact form.</p></div></div>
+        <div id="messageList" class="plist"></div>
+      </section>
+
+      <!-- Backup -->
+      <section id="tab-backup" class="tab" hidden>
+        <div class="tab-head"><div><h1>Backup &amp; restore</h1><p class="muted">Download all projects, photos and settings in one file. Free hosting can erase data when the server restarts, so keep a recent backup and restore it here.</p></div></div>
+        <div class="card form-card" style="max-width:560px">
+          <button class="btn btn-primary" id="backupBtn" type="button">⬇ Download backup</button>
+          <div class="field"><label for="restoreFile">Restore from a backup file</label><input type="file" id="restoreFile" accept="application/json,.json" /></div>
+          <button class="btn btn-outline danger" id="restoreBtn" type="button">Restore (replaces current data)</button>
+        </div>
+      </section>
+
+      <!-- Password -->
+      <section id="tab-password" class="tab" hidden>
+        <div class="tab-head"><div><h1>Change password</h1><p class="muted">Use at least 8 characters.</p></div></div>
+        <form id="pwForm" class="card form-card" style="max-width:480px" autocomplete="off">
+          <div class="field"><label for="pwCurrent">Current password</label><input id="pwCurrent" type="password" autocomplete="current-password" required /></div>
+          <div class="field"><label for="pwNext">New password</label><input id="pwNext" type="password" minlength="8" autocomplete="new-password" required /></div>
+          <div class="field"><label for="pwNext2">Repeat new password</label><input id="pwNext2" type="password" minlength="8" autocomplete="new-password" required /></div>
+          <button class="btn btn-primary" type="submit">Update password</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Project editor -->
+  <dialog id="projectDialog" class="modal editor">
+    <form id="projectForm" class="form-card" style="padding:28px">
+      <h2 id="projectDialogTitle" style="margin-bottom:18px">Add project</h2>
+      <div class="field"><label for="fTitle">Title *</label><input id="fTitle" maxlength="120" required /></div>
+      <div class="two">
+        <div class="field"><label for="fCategory">Category</label><input id="fCategory" list="catList" maxlength="30" placeholder="Web, Design, App…" /><datalist id="catList"></datalist></div>
+        <div class="field"><label for="fTags">Tags <small>(comma separated)</small></label><input id="fTags" maxlength="300" placeholder="HTML, Node.js" /></div>
+      </div>
+      <div class="field"><label for="fDesc">Description / what you did</label><textarea id="fDesc" maxlength="2000" rows="5"></textarea></div>
+      <div class="two">
+        <div class="field"><label for="fLink">Live link</label><input id="fLink" type="url" placeholder="https://…" /></div>
+        <div class="field"><label for="fRepo">Source / repo link</label><input id="fRepo" type="url" placeholder="https://github.com/…" /></div>
+      </div>
+      <div class="field">
+        <label>Project image</label>
+        <div class="img-pick">
+          <div class="img-preview" id="fPreview">No image</div>
+          <div>
+            <input type="file" id="fImage" accept="image/*" />
+            <label class="check" id="fRemoveWrap" hidden><input type="checkbox" id="fRemove" /> Remove current image</label>
+          </div>
+        </div>
+      </div>
+      <p class="form-status bad" id="projectError" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-outline" id="projectCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="projectSave">Save project</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
